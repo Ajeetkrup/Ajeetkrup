@@ -1,112 +1,172 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a0a0f,50:0d1b2a,100:1a1a2e&height=150&section=header&text=Ajeet%20Kumar%20Upadhyay&fontSize=38&fontColor=ffffff&fontAlignY=55&desc=AI%20Engineer%20%E2%80%94%20LLM%20Systems%20%C2%B7%20Routing%20%C2%B7%20Graph%20RAG%20%C2%B7%20Agentic%20Workflows&descAlignY=78&descSize=15&descColor=7dd3fc" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img alt="Ajeet Kumar Upadhyay — AI Engineer" src="assets/hero-dark.svg" width="100%">
+</picture>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/ajeet-kumar-upadhyay)
-[![GitHub](https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)](https://github.com/Ajeetkrup)
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Ajeet--001-blue)](https://huggingface.co/Ajeet-001)
-[![Twitter](https://img.shields.io/badge/Twitter-%231DA1F2.svg?logo=twitter&logoColor=white)](https://x.com/ajeetkrup401)
-[![Email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:ajeetkrup401@gmail.com)
+<br/><br/>
 
-</div>
-
----
-
-## 🧠 Who I Am
-
-> **Building production AI systems where latency budgets, deterministic routing, and eval loops come first.**
-
-I am an **AI Engineer with 3+ years of experience** designing and deploying production AI systems: set-equivariant model routing, self-correcting Graph RAG, structured document extraction, and real-time voice/WebSocket pipelines.
-
-- ⚡ **Model & Systems Engineering:** Author of [`gemmarouter`](https://github.com/Ajeetkrup/gemmarouter) (custom 11.6M set-equivariant decision head on EmbeddingGemma 2).
-- 📉 **Measurable Business Impact:** Reduced LLM costs by **60%** at Febi.ai, cut analyst effort by **85%** at InnovationM, and dropped API latencies by **68%** at Klimb.io.
-- 🎓 **IBM Certified:** RAG & Agentic AI Professional · Generative AI Engineering Professional.
-- 📍 **Noida, India** | Open to AI Engineer / LLM Systems roles.
-
----
-
-## 🚀 Featured Engineering Projects
-
-### ⚡ [gemmarouter — Set-Equivariant Decision & Tool Router](https://github.com/Ajeetkrup/gemmarouter)
-[![GitHub](https://img.shields.io/badge/View%20Repo-121011?style=flat-square&logo=github)](https://github.com/Ajeetkrup/gemmarouter)
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Model%20Weights-Ajeet--001%2Fembeddinggemma2--decision--router-yellow?style=flat-square)](https://huggingface.co/Ajeet-001/embeddinggemma2-decision-router)
-> **Stack:** PyTorch · Hugging Face · EmbeddingGemma 2 · Set Transformer · Python SDK & CLI
-
-Official SDK & model head (`Ajeet-001/embeddinggemma2-decision-router`) for tool selection, intent dispatch, and agent routing:
-- **Architecture:** 11.6M-parameter `SetEquivariantDecisionHead` operating on frozen 271M `google/embeddinggemma-2` embeddings.
-- **Zero-Latency Option Caching:** Caches candidate vectors in memory — live requests require only **1 query encode + ~1.6ms GPU pass** (~7–12ms CPU).
-- **Exact 0.00% Order Sensitivity:** Permutation-invariant 2-layer Set Transformer guarantees identical decisions regardless of option order.
-- **Calibrated Abstention:** 6-feature Null Gate automatically abstains (`decision=None`) on out-of-scope or adversarial queries (`P(null) >= 0.58`), preventing hallucinated tool triggers.
-- **Circuit-Breaker Dispatch:** Includes `@router.tool` decorator for automatic dispatch and native CLI playground.
-
----
-
-### 📑 [DocuMind — Contract Risk & Graph RAG Intelligence](https://github.com/Ajeetkrup/Documind)
-[![GitHub](https://img.shields.io/badge/View%20Repo-121011?style=flat-square&logo=github)](https://github.com/Ajeetkrup/Documind)
-> **Stack:** Python · FastAPI · LangGraph · Qdrant · Memgraph · Groq · Docling · RAGAS · Arize Phoenix · React
-
-Enterprise legal intelligence engine that resolves cross-document contract links and clause precedence:
-- **Hybrid Retrieval:** Blends semantic dense search (Qdrant) with graph traversal (Memgraph) to trace which amendments override base agreements.
-- **Self-Correcting Agent:** Deterministic LangGraph state machine grades retrieved context, rewrites weak queries, and self-corrects prior to generation.
-- **Production Observability:** Background RAGAS evaluation for goal accuracy without user blocking; OpenTelemetry + Arize Phoenix tracing for full agent execution paths.
-
----
-
-### 🔀 [Omni-Router — Production LLM Gateway & Semantic Caching](https://github.com/Ajeetkrup/Omni-Router)
-[![GitHub](https://img.shields.io/badge/View%20Repo-121011?style=flat-square&logo=github)](https://github.com/Ajeetkrup/Omni-Router)
-> **Stack:** Python · FastAPI · FAISS · Redis · ONNX Runtime · LiteLLM · ARQ · DeepEval · MLflow
-
-Cost- and latency-optimized gateway routing incoming prompts between lightweight and reasoning models:
-- **Sub-ms Semantic Caching:** FAISS `IndexFlatIP` + Redis over ONNX-quantized embeddings (`all-MiniLM-L6-v2`) skips inference on repeat/semantically similar queries.
-- **Lightweight Intent Classifier:** NearestCentroid classifier splits queries into Simple (Llama) vs. Complex (Qwen) with minimal CPU overhead.
-- **Asynchronous Eval Pipeline:** ARQ worker queues run DeepEval (relevancy & toxicity) and log metrics to MLflow out-of-band with zero response latency penalty.
-
----
-
-## 💼 Work Experience
-
-#### **AI Engineer** — *Febi.ai* `(Jul 2026 – Nov 2026)`
-- **60% Cost Reduction:** Re-architected multi-page invoice extraction into a unified single LLM pipeline with page-level fallbacks, slashing API calls and network overhead.
-- **Hybrid OCR & QR Engine:** Integrated RapidOCR and QR decoding to extract critical GSTIN, IRN, and invoice numbers deterministically before model fallback.
-- **Multi-Tenant Data Sync:** Built company-specific server dispatch pipelines with database-backed vendor prefill for missing fields.
-
-#### **Software Engineer (AI)** — *InnovationM* `(Mar 2024 – May 2026)`
-- **Autonomous Research Agent:** Developed multi-source supplier profiling agents with LangChain/LangGraph, reducing manual analyst time by **85%**.
-- **Real-Time Voice AI:** Engineered FastAPI + WebSocket streaming engine with Deepgram STT, supporting **150+ concurrent live interview sessions** at 40% lower latency.
-- **Policy Graph RAG:** Built Neo4j knowledge graph RAG over internal enterprise manuals with OpenTelemetry and Arize Phoenix tracing.
-
-#### **Full Stack Developer** — *Klimb.io* `(May 2023 – Mar 2024)`
-- **Latency Optimization:** Architected Redis caching layer, lowering average API response times from **800ms to 250ms (68% drop)**.
-- **Scale:** Engineered high-throughput PostgreSQL analytics pipelines handling 10,000+ daily events with 99.9% uptime.
-
----
-
-## 🛠️ Technical Skills
-AI & Modeling : Transformers, LangGraph, LangChain, Tool Calling, LoRA/QLoRA Fine-Tuning, Structured Outputs Vector & Graph DB : Qdrant, Memgraph, Neo4j, ChromaDB, FAISS, Pinecone, BM25 Hybrid Search Eval & Tracing : RAGAS, DeepEval, Arize Phoenix, OpenTelemetry, MLflow, Langfuse Backend & Infra : Python, FastAPI, WebSockets, PyTorch, ONNX Runtime, Redis, PostgreSQL, Docker, Kubernetes
-
----
-
-## 🏅 Certifications & Education
-
-- **IBM Professional Certification:** RAG & Agentic AI (Specialized in LangGraph, CrewAI, Vector DBs, Multi-Agent Systems)
-- **IBM Professional Certification:** Generative AI Engineering (Transformers, LLM Architecture, Fine-Tuning)
-- **B.Tech in Computer Science & Engineering:** I.K. Gujral Punjab Technical University (2019–2023) — **CGPA: 8.67 / 10**
-
----
-
-## 📊 GitHub Stats
-
-<div align="center">
-
-![](https://github-readme-stats.vercel.app/api?username=ajeetkrup&theme=dark&hide_border=true&include_all_commits=true&count_private=true)
-![](https://github-readme-streak-stats.herokuapp.com/?user=ajeetkrup&theme=dark&hide_border=true)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ajeet--kumar--upadhyay-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ajeet-kumar-upadhyay)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Ajeet--001-FFD21E?style=flat-square&logo=huggingface&logoColor=111827)](https://huggingface.co/Ajeet-001)
+[![X](https://img.shields.io/badge/X-@ajeetkrup401-111827?style=flat-square&logo=x&logoColor=white)](https://x.com/ajeetkrup401)
+[![Email](https://img.shields.io/badge/Email-ajeetkrup429%40gmail.com-0F766E?style=flat-square&logo=gmail&logoColor=white)](mailto:ajeetkrup429@gmail.com)
 
 </div>
 
 ---
 
+### About
+
+AI Engineer with **3+ years of experience** building and deploying production LLM applications, stateful agents, RAG pipelines, fine-tuned decision models, and low-latency speech systems. Proficient in **Python, FastAPI, LangGraph, LangChain, PyTorch, vector & graph databases**, and **LLM evaluation and observability**.
+
+---
+
+### Shipped Models & Systems — Measured Benchmarks
+
+| Project | Domain | Architecture & Stack | Verified Result | Links |
+| :--- | :--- | :--- | :--- | :--- |
+| **[Spasht (स्पष्ट)](https://github.com/Ajeetkrup/Spasht)** | Offline Hindi & Hinglish TTS | `6.12M` FastSpeech2 + `25.8k` Cepstral DSP head · ONNX · NVDA 2026.1+ | **27.5×–37.4×** 1-thread CPU · **23.9 MiB** · **1.82%** multi-word CER · **+14.17 dB** HNR | [Repo](https://github.com/Ajeetkrup/Spasht) · [Weights & Audio](https://huggingface.co/Ajeet-001/Spasht) |
+| **[Nischay-1](https://huggingface.co/Ajeet-001/nischay-1)** | Multimodal Decision Model | `Gemma-4 E4B-IT` · PyTorch · LoRA · WiSE-FT · Single forward pass | **#27 / 346 (top 8%)** Jev Index 0.4 Text (**45.78**, **43.9 ms** median) · **48.52** Vision (+6.46) | [Weights](https://huggingface.co/Ajeet-001/nischay-1) · [Leaderboard](https://huggingface.co/spaces/multimodalart/jev-decision-index) |
+| **[GemmaRouter](https://github.com/Ajeetkrup/gemmarouter)** | Tool & Intent Router | `11.6M` Set Transformer on `EmbeddingGemma 2` · ONNX INT8 · GGUF · MCP | **0.00%** order-flip · **90.35%** seen / **85.44%** unseen · **0.9163** AUROC · **1.6 ms** GPU | [Repo](https://github.com/Ajeetkrup/gemmarouter) · [Weights](https://huggingface.co/Ajeet-001/embeddinggemma2-decision-router) |
+| **[PursuitGuard](https://github.com/Ajeetkrup/pursuitguard)** | AEC Bid Go/No-Go Agent | Stateful LangGraph · Read-only per-tenant MCP · SQLite FTS5 · Langfuse | **−72.4%** input tokens (`7,040 → 1,940`) · **100%** offline evals (`14/14` vs `28.6%` v1) · `12/14` live | [Repo](https://github.com/Ajeetkrup/pursuitguard) |
+| **[Documind](https://github.com/Ajeetkrup/Documind)** | Legal Contract Graph RAG | FastAPI · LangGraph · Qdrant + Memgraph · Docling · RAGAS · Phoenix | Multi-hop contract dependency & superseding-clause tracing · Live SSE reasoning stream | [Repo](https://github.com/Ajeetkrup/Documind) |
+
+---
+
+### Featured Release — Offline Speech AI
+
+#### [Spasht (स्पष्ट) — Tiny 6.12M Offline Hindi & Hinglish Screen-Reader Voice](https://github.com/Ajeetkrup/Spasht)
+
+<a href="https://github.com/Ajeetkrup/Spasht">
+  <img src="https://raw.githubusercontent.com/Ajeetkrup/Spasht/main/docs/assets/spasht-banner.jpg" alt="Spasht — Offline Hindi Screen-Reader Voice" width="100%" />
+</a>
+
+- **No Heavy Neural Vocoder:** Pairs a compact non-autoregressive phoneme-to-frame transformer with a **25,862-parameter cepstral source-filter DSP head** (`24 kHz` mono, `10 ms` hop), exporting to a **23.90 MiB** FP32 ONNX graph (45 standard ops, zero cloud calls).
+- **Screen-Reader Speed & Precision:** Runs **27.5×–37.4× faster than real time** on a single CPU thread (`13.8 ms` for isolated character `क`, `56.2 ms` for a 2.1 s UI phrase), with dedicated `"char"` vs `"utterance"` modes and consonant-protected rate scaling up to `6.0×` via Sonic.
+- **Verified Quality (612-clip val set):** **1.817%** multi-word CER (`1.774%` ground truth), **+14.17 dB** voiced `1–4 kHz` HNR after fixing GAN harmonic alignment, and **0.9826** WavLM speaker seam between studio Rasa and cloned IndicF5 UI audio.
+- **Ships Everywhere:** Single TypeScript/JS frontend (`hindi_frontend.js`) powers both the offline browser demo (**ONNX Runtime Web**) and a self-contained **64-bit NVDA 2026.1+ add-on** ([`spasht-0.1.0.nvda-addon`](https://huggingface.co/Ajeet-001/Spasht/resolve/main/spasht-0.1.0.nvda-addon), `48.72 MiB`).
+- **Audio Samples (CPU ONNX):** [Hindi News (1.0×)](https://huggingface.co/Ajeet-001/Spasht/resolve/main/samples/01_hindi_weather_news.wav) · [Hinglish UPI & OTP (1.0×)](https://huggingface.co/Ajeet-001/Spasht/resolve/main/samples/07_hinglish_upi_otp.wav) · [Fast Screen-Reader Mode (2.0×)](https://huggingface.co/Ajeet-001/Spasht/resolve/main/samples/09_hindi_fast_2x.wav) · [Full Model Card](https://huggingface.co/Ajeet-001/Spasht)
+
+---
+
+### Open-Weight Models & Fast Inference
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+#### [Nischay-1 — Multimodal Decision Model (Gemma-4 E4B)](https://huggingface.co/Ajeet-001/nischay-1)
+`PyTorch` · `LoRA` · `WiSE-FT` · `Safetensors`
+
+- Fine-tuned **Gemma-4 E4B-IT** into a decision model answering binary, multiple-choice, and ordinal questions from text or 1–4 images in a **single forward pass** — no autoregressive decoding or output parsing.
+- Ranked **#27 of 346 models (top 8%)** on the [Jev Decision Index 0.4 Text Leaderboard](https://huggingface.co/spaces/multimodalart/jev-decision-index) (**45.78** score, 100% coverage) with the **lowest median latency in its tier (43.9 ms)**.
+- Scored **48.52** on Vision (**+6.46** above the same-base model).
+
+[Model Card](https://huggingface.co/Ajeet-001/nischay-1) · [Text Evals](https://huggingface.co/datasets/Ajeet-001/nischay-1-text-decision-index-results) · [Vision Evals](https://huggingface.co/datasets/Ajeet-001/nischay-1-vision-decision-index-results)
+
+</td>
+<td width="50%" valign="top">
+
+#### [GemmaRouter — Order-Invariant Tool & Intent Router](https://github.com/Ajeetkrup/gemmarouter)
+`PyTorch` · `EmbeddingGemma 2` · `Set Transformer` · `ONNX` · `GGUF` · `MCP`
+
+- **11.6M-parameter Set Transformer** head over frozen `EmbeddingGemma 2` with **0.00% option-order flip rate**, reaching **90.35%** seen and **85.44%** unseen tool accuracy.
+- **6-feature Null Gate** delivers calibrated *"none of the above"* abstention (**AUROC 0.9163** vs. `0.7793` baseline) and ambiguous-twin clarification.
+- Cached option embeddings hit **~1.6 ms GPU / 7–12 ms CPU**; includes `@router.tool` **MCP circuit-breaker**, CLI, playground, and quantized **ONNX INT8 (272 MB)** & **GGUF Q8_0 (319 MB)** builds.
+
+[GitHub SDK](https://github.com/Ajeetkrup/gemmarouter) · [Hugging Face Weights](https://huggingface.co/Ajeet-001/embeddinggemma2-decision-router)
+
+</td>
+</tr>
+</table>
+
+---
+
+### Agentic Systems & Graph RAG
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+#### [PursuitGuard — AEC Bid Go/No-Go Agent](https://github.com/Ajeetkrup/pursuitguard)
+`Python` · `FastAPI` · `LangGraph` · `MCP` · `SQLite FTS5` · `Gemini` · `Langfuse`
+
+<a href="https://github.com/Ajeetkrup/pursuitguard">
+  <img src="https://raw.githubusercontent.com/Ajeetkrup/pursuitguard/main/docs/ui-preview.png" alt="PursuitGuard Qualification Desk" width="100%" />
+</a>
+
+- Stateful LangGraph agent scoring AEC bid opportunities over a **read-only per-tenant MCP server** (`crm.db?mode=ro`) with SQLite FTS5/BM25 search to prevent cross-tenant leaks and numeric retrieval errors.
+- **Zero-LLM HITL checkpoints** flag stale CRM data (`>7d`), conflicting metrics, and duplicates; deterministic scorecard invariants block `GO` whenever mandatory criteria fail.
+- Context pruning cut 4-turn input tokens by **72.4%** (`7,040 → 1,940`) and lifted offline evals from **28.6% → 100% (`14/14`)** (`12/14` live Gemini).
+
+</td>
+<td width="50%" valign="top">
+
+#### [Documind — Legal Contract Graph RAG](https://github.com/Ajeetkrup/Documind)
+`Python` · `FastAPI` · `LangGraph` · `Qdrant` · `Memgraph` · `Docling` · `RAGAS` · `Phoenix` · `React`
+
+<a href="https://github.com/Ajeetkrup/Documind">
+  <img src="https://raw.githubusercontent.com/Ajeetkrup/Documind/main/docs/Legal%20Intelligence%20%E2%80%93%20Query.jpg" alt="Documind Legal Graph RAG UI" width="100%" />
+</a>
+
+- Hybrid **Qdrant** semantic search + **Memgraph** knowledge-graph traversal tracing cross-contract dependencies and superseding obligations, with structural PDF/DOCX parsing via **Docling**.
+- Self-correcting **LangGraph** agent (routing, relevance grading, query rewriting) streaming live reasoning steps over **SSE**.
+- Background **RAGAS** quality evaluation and **Arize Phoenix / OpenTelemetry** execution tracing without blocking user latency.
+
+</td>
+</tr>
+</table>
+
+---
+
+### Production Experience
+
+#### **AI Engineer** · **Febi.ai** `July 2026 – Present · India`
+- Redesigned multi-page invoice extraction into a single-pass **Gemini (Vertex AI)** workflow with page-level fallback and structured outputs, reducing LLM costs and API calls by **60%**.
+- Improved field-extraction completeness by combining **QR code parsing** (invoice number, GSTIN, IRN), **RapidOCR**, and vendor-based **MongoDB** prefill.
+- Built a multi-tenant invoice-processing pipeline (**FastAPI, Redis, message queue, Kubernetes**) that ingests client invoices, runs extraction jobs, and returns verified results to each client's dedicated server.
+
+#### **Software Engineer (AI)** · **InnovationM** `March 2024 – May 2026 · Noida, Uttar Pradesh`
+- Developed a multi-source supplier research agent generating analyst-ready supplier profiles, cutting manual research effort by **85%**.
+- Built an HR assistant using **LangChain, LangGraph, Deepgram STT**, and structured JSON outputs, cutting query resolution time by **40%** across **200+ daily requests**, paired with a **Neo4j Graph RAG** pipeline over the company HR manual.
+- Built **FastAPI + WebSocket** services for a real-time AI interview platform, reducing latency by **40%** while supporting **150+ daily live sessions**.
+- Set up LLM tracing and quality monitoring (**OpenTelemetry, Arize Phoenix, New Relic**) and CI/CD (**Bitbucket Pipelines, SonarQube, Docker**).
+
+#### **Full Stack Developer** · **Klimb.io** `May 2023 – March 2024 · Remote`
+- Implemented a distributed **Redis** caching layer for a B2B recruitment platform, cutting cached API response time from **~800 ms to 250 ms (~69% faster)**.
+- Scaled backend services for **500+ concurrent connections** at **99.9% availability** during 3× traffic spikes.
+- Built analytics event pipelines (**10,000+ daily events**) with virtualized UI rendering and optimized **PostgreSQL** models for reporting and audit trails.
+
+---
+
+### Technical Stack
+
+| Category | Technologies |
+| :--- | :--- |
+| **Generative AI & LLMs** | LLM Applications, RAG, Graph RAG, AI Agents, Prompt Engineering, Fine-Tuning (LoRA, QLoRA, WiSE-FT), Structured Outputs, Tool Calling, MCP, Human-in-the-Loop Workflows |
+| **Frameworks, Models & Speech** | LangGraph, LangChain, LlamaIndex, PyTorch, ONNX Runtime, GGUF, Gemini (Vertex AI), OpenAI, Anthropic, LLaMA, Qwen, Groq, FastSpeech2 / Cepstral DDSP |
+| **Data & Retrieval** | Qdrant, FAISS, Pinecone, ChromaDB, Neo4j, Memgraph, PostgreSQL, MongoDB, SQLite (FTS5 / BM25), Redis |
+| **Evaluation & Monitoring** | Langfuse, RAGAS, DeepEval, Arize Phoenix, OpenTelemetry, MLflow |
+| **Backend, DevOps & Frontend** | Python, FastAPI, REST APIs, WebSockets, Server-Sent Events (SSE), Docker, Kubernetes, AWS, CI/CD, Bitbucket Pipelines, SonarQube, Git, React, Next.js, TypeScript |
+
+---
+
+### Education & Certifications
+
+- **B.Tech, Computer Science & Engineering** — I.K. Gujral Punjab Technical University *(2019–2023 · CGPA: **8.67 / 10.0**)*
+- **IBM RAG & Agentic AI Professional Certificate** — Coursera *(Nov 2025)* · [Verify Credential](https://www.coursera.org/account/accomplishments/specialization/HKNP7HJXI88M)
+- **IBM Generative AI Professional Certificate** — Coursera *(Oct 2025)* · [Verify Credential](https://www.coursera.org/account/accomplishments/specialization/XEAK059BC73J)
+
+---
+
 <div align="center">
 
-*"State machines over chains. Metrics over vibes. Traces over guesses."*
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
+  <img alt="State machines over chains. Benchmarks over vibes. Traces over guesses." src="assets/footer-dark.svg" width="100%">
+</picture>
 
 </div>

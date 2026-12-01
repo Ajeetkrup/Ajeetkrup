@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" role="img" aria-label="Ajeet Kumar Upadhyay — AI Engineer">
+  <defs>
+    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <pattern id="dots-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#E2E8F0" opacity="0.65"/>
+    </pattern>
+    <linearGradient id="accent-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="235" rx="14" fill="url(#bg-light)" stroke="#E2E8F0"/>
+  <rect x="1" y="1" width="958" height="234" rx="14" fill="url(#dots-light)"/>
+  <rect x="32" y="1" width="180" height="3" rx="1.5" fill="url(#accent-light)"/>
+
+  <!-- Status Pill -->
+  <rect x="32" y="24" width="432" height="26" rx="13" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <circle cx="48" cy="37" r="4" fill="#16A34A"/>
+  <text x="60" y="41" fill="#166534" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="0.4">AI ENGINEER · NOIDA, INDIA · AVAILABLE IMMEDIATELY</text>
+
+  <!-- Name & Tagline -->
+  <text x="32" y="92" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">Ajeet Kumar Upadhyay</text>
+  <text x="32" y="119" fill="#0284C7" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="600">LLM Systems  ·  Stateful Agents  ·  Model Fine-Tuning  ·  Offline Speech</text>
+  <text x="32" y="143" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Building production AI systems where latency budgets, deterministic guardrails, and eval loops come first.</text>
+
+  <!-- Bottom KPI Strip -->
+  <rect x="32" y="162" width="896" height="54" rx="10" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <line x1="256" y1="173" x2="256" y2="205" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="480" y1="173" x2="480" y2="205" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="704" y1="173" x2="704" y2="205" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="50" y="185" fill="#0F172A" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="700">60% <tspan fill="#0284C7" font-size="12" font-weight="600">cost cut</tspan></text>
+  <text x="50" y="204" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Gemini extraction @ Febi.ai</text>
+
+  <text x="274" y="185" fill="#0F172A" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="700">85% <tspan fill="#0284C7" font-size="12" font-weight="600">effort cut</tspan></text>
+  <text x="274" y="204" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Research agent @ InnovationM</text>
+
+  <text x="498" y="185" fill="#0F172A" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="700">#27 / 346 <tspan fill="#0284C7" font-size="12" font-weight="600">top 8%</tspan></text>
+  <text x="498" y="204" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Nischay-1 · 43.9 ms median</text>
+
+  <text x="722" y="185" fill="#0F172A" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="700">27–37× <tspan fill="#0284C7" font-size="12" font-weight="600">CPU RT</tspan></text>
+  <text x="722" y="204" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Spasht 6.1M offline Hindi TTS</text>
+</svg>
