@@ -21,6 +21,8 @@
 
 AI Engineer with **3+ years of experience** building and deploying production LLM applications, stateful agents, RAG pipelines, fine-tuned decision models, and low-latency speech systems. Proficient in **Python, FastAPI, LangGraph, LangChain, PyTorch, vector & graph databases**, and **LLM evaluation and observability**.
 
+Available for short contract sprints on LLM cost/latency optimization, routing, and agent reliability ([ajeetkrup429@gmail.com](mailto:ajeetkrup429@gmail.com)).
+
 ---
 
 ### Shipped Models & Systems — Measured Benchmarks
@@ -123,7 +125,7 @@ AI Engineer with **3+ years of experience** building and deploying production LL
 
 ### Production Experience
 
-#### **AI Engineer** · **Febi.ai** `July 2026 – Nov 26 · India`
+#### **AI Engineer** · **Febi.ai** `July 2026 – November 2026 · India`
 - Redesigned multi-page invoice extraction into a single-pass **Gemini (Vertex AI)** workflow with page-level fallback and structured outputs, reducing LLM costs and API calls by **60%**.
 - Improved field-extraction completeness by combining **QR code parsing** (invoice number, GSTIN, IRN), **RapidOCR**, and vendor-based **MongoDB** prefill.
 - Built a multi-tenant invoice-processing pipeline (**FastAPI, Redis, message queue, Kubernetes**) that ingests client invoices, runs extraction jobs, and returns verified results to each client's dedicated server.
