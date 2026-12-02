@@ -123,7 +123,7 @@ AI Engineer with **3+ years of experience** building and deploying production LL
 
 ### Production Experience
 
-#### **AI Engineer** · **Febi.ai** `July 2026 – Present · India`
+#### **AI Engineer** · **Febi.ai** `July 2026 – Nov 26 · India`
 - Redesigned multi-page invoice extraction into a single-pass **Gemini (Vertex AI)** workflow with page-level fallback and structured outputs, reducing LLM costs and API calls by **60%**.
 - Improved field-extraction completeness by combining **QR code parsing** (invoice number, GSTIN, IRN), **RapidOCR**, and vendor-based **MongoDB** prefill.
 - Built a multi-tenant invoice-processing pipeline (**FastAPI, Redis, message queue, Kubernetes**) that ingests client invoices, runs extraction jobs, and returns verified results to each client's dedicated server.
